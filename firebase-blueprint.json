@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated viewer and creator profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name (1-60 chars)." },
+        "handle": { "type": "string", "description": "Creator handle starting with @ (2-32 chars)." },
+        "avatarUrl": { "type": "string", "description": "Optional profile avatar URL (max 500 chars)." },
+        "bio": { "type": "string", "description": "Optional channel bio (max 300 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "CommunityVideo": {
+      "title": "CommunityVideo",
+      "description": "Creator-published video metadata for StreamPulse feed, Shorts, and search.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the creator." },
+        "title": { "type": "string", "description": "Video title (2-120 chars)." },
+        "description": { "type": "string", "description": "Video description (max 1500 chars)." },
+        "channelName": { "type": "string", "description": "Creator channel name (1-60 chars)." },
+        "channelHandle": { "type": "string", "description": "Creator handle (2-32 chars)." },
+        "category": { "type": "string", "enum": ["Music", "Tech", "Cinema", "Gaming", "Science", "Vlogs", "Live"] },
+        "videoUrl": { "type": "string", "description": "Playable HTTPS or content URI video source (max 1000 chars)." },
+        "thumbnailKey": { "type": "string", "description": "Bundled drawable key or thumbnail identifier (max 120 chars)." },
+        "durationLabel": { "type": "string", "description": "Formatted duration label like 04:12 (max 16 chars)." },
+        "durationSec": { "type": "integer", "description": "Video duration in seconds (1-86400)." },
+        "viewCount": { "type": "integer", "description": "Total views count (>= 0)." },
+        "likeCount": { "type": "integer", "description": "Total likes count (>= 0)." },
+        "shortForm": { "type": "boolean", "description": "Whether the video is a vertical Short." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "ownerId", "title", "description", "channelName", "channelHandle",
+        "category", "videoUrl", "thumbnailKey", "durationLabel", "durationSec",
+        "viewCount", "likeCount", "shortForm", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Public comment posted on a StreamPulse video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Target video identifier (1-128 chars)." },
+        "authorId": { "type": "string", "description": "Firebase Auth UID of the comment author." },
+        "authorName": { "type": "string", "description": "Author display name (1-60 chars)." },
+        "authorInitials": { "type": "string", "description": "1-2 character avatar initials." },
+        "text": { "type": "string", "description": "Comment body (1-500 chars)." },
+        "likeCount": { "type": "integer", "description": "Comment likes count (>= 0)." },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "videoId", "authorId", "authorName", "authorInitials",
+        "text", "likeCount", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User's subscription to a creator channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string", "description": "Channel identifier matching document ID." },
+        "channelName": { "type": "string", "description": "Channel display name (1-60 chars)." },
+        "channelHandle": { "type": "string", "description": "Channel handle (2-32 chars)." },
+        "avatarSeed": { "type": "string", "description": "Visual accent/initials seed (1-32 chars)." },
+        "subscriberLabel": { "type": "string", "description": "Formatted subscriber count label (max 32 chars)." },
+        "notificationsEnabled": { "type": "boolean", "description": "Bell notification toggle state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "channelId", "channelName", "channelHandle", "avatarSeed",
+        "subscriberLabel", "notificationsEnabled", "createdAt", "updatedAt"
+      ]
+    },
+    "VideoReaction": {
+      "title": "VideoReaction",
+      "description": "User's like/dislike reaction on a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Video identifier matching document ID." },
+        "reaction": { "type": "string", "enum": ["LIKE", "DISLIKE", "NONE"] },
+        "title": { "type": "string", "description": "Snapshot of video title for Liked Videos list." },
+        "channelName": { "type": "string", "description": "Snapshot of channel name." },
+        "thumbnailKey": { "type": "string", "description": "Snapshot of thumbnail drawable key." },
+        "durationLabel": { "type": "string", "description": "Snapshot of duration label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "videoId", "reaction", "title", "channelName",
+        "thumbnailKey", "durationLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Per-user watch history record with resume progress.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Watched video identifier matching document ID." },
+        "title": { "type": "string", "description": "Video title." },
+        "channelName": { "type": "string", "description": "Channel name." },
+        "thumbnailKey": { "type": "string", "description": "Thumbnail drawable key." },
+        "durationLabel": { "type": "string", "description": "Formatted duration label." },
+        "progressSec": { "type": "integer", "description": "Last playback position in seconds (>= 0)." },
+        "durationSec": { "type": "integer", "description": "Total duration in seconds (>= 1)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "videoId", "title", "channelName", "thumbnailKey",
+        "durationLabel", "progressSec", "durationSec", "createdAt", "updatedAt"
+      ]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-curated video playlist such as Watch Later or custom collections.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Playlist title (1-80 chars)." },
+        "description": { "type": "string", "description": "Optional playlist description (max 300 chars)." },
+        "videoIds": { "type": "array", "description": "Bounded list of up to 50 video IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["title", "videoIds", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile document."
+    },
+    "/users/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Channels subscribed to by the user."
+    },
+    "/users/{userId}/videoReactions/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoReaction" },
+      "description": "User like/dislike state per video."
+    },
+    "/users/{userId}/watchHistory/{videoId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "User watch history with resume timestamps."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "User playlists including Watch Later and custom lists."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/CommunityVideo" },
+      "description": "Creator-published videos visible publicly or to the owner."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Public comments on StreamPulse videos."
+    }
+  }
+}

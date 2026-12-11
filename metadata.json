@@ -1,0 +1,6 @@
+{
+  "name": "StreamPulse",
+  "description": "A video streaming and sharing app with real video playback, vertical Shorts, subscriptions, comments, playlists, and watch history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
